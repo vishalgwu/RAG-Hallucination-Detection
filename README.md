@@ -1,49 +1,34 @@
-# RAG Hallucination Detection: Streaming Detection in Retrieval-Augmented Generation
+# Hallucination Detection in RAG
 
-## Project Structure
+Research on detecting, while text is still being generated, when a retrieval-augmented model is drifting from its evidence.
 
-### Data Directory (`data/`)
-- `raw/`: Original datasets (HotpotQA, SQuAD v2, domain-specific)
-- `processed/`: Cleaned, split examples (1500 total)
-- `generated/`: LLM-generated responses (Week 2+)
-- `annotations/`: Token-level labels (Week 3-4)
-- `cache/`: Embeddings cache
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
 
-### Models Directory (`models/`)
-- `llm/`: Downloaded LLM weights (LLaMA-2-7B, etc.)
-- `embeddings/`: Embedding model cache
-- `trained/`: Trained models from our pipeline
+**Status: in progress.** The pipeline and a 50-example pilot annotation set are in place; no final results are reported yet.
 
-### Code (`src/`)
-- `data/`: Data loading and preprocessing
-- `signals/`: 7 signal extraction functions
-- `models/`: Hallucination score function + training
-- `training/`: Training loops
-- `evaluation/`: Metrics and validation
-- `interventions/`: Real-time intervention strategies
-- `utils/`: Configuration and helpers
+## Plan
 
-### Results (`results/`)
-- `evaluation/`: Metrics and analysis results
-- `figures/`: Plots and visualizations
-- `logs/`: Execution logs
-- `interventions/`: Intervention experiment results
+1. Generate responses over HotpotQA and SQuAD v2
+2. Annotate hallucinations at token level
+3. Extract internal model signals and train a scoring function
+4. Cross-validate, test across domains and try real-time interventions
 
-### Scripts (`scripts/`)
-Executable runners for each week of the project.
+## Layout
+
+| Path | What it is |
+|---|---|
+| `scripts/` | Numbered pipeline steps, from download to figures |
+| `notebooks/` | Exploration and analysis |
+| `data/annotations/` | Pilot annotations |
+| `docs/` | Research plan |
 
 ## Setup
+
 ```bash
-python -m venv rag
-source rag/bin/activate  # or: rag\Scripts\activate (Windows)
+python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Weeks Timeline
-- **Week 1**: Setup 
-- **Week 2**: Response generation
-- **Weeks 3-4**: Annotation
-- **Weeks 5-7**: Signal extraction + model
-- **Weeks 8-12**: Validation
-- **Weeks 13-20**: Paper
-- **Weeks 21-24**: Buffer + submission
+---
+
+By [Vishal Fulsundar](https://github.com/vishalgwu) · [Portfolio](https://vishalgwu.github.io/vishal-portfolio/) · [LinkedIn](https://www.linkedin.com/in/vishalfulsundar/)
